@@ -5,6 +5,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 import time
 
 def demo_login():
+    # Запуск драйвера
     driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
     driver.maximize_window()
     driver.get("https://www.saucedemo.com/")
@@ -33,28 +34,34 @@ def demo_login():
     credentials = driver.find_element(By.CSS_SELECTOR, "#login_credentials")
     print(f"✅ По CSS: блок с данными найден")
 
-    # 6. Нажать кнопку Login
+    # Нажимаем кнопку Login
     login_btn.click()
-    time.sleep(2)
+    time.sleep(2)  # ждём загрузки страницы товаров
 
-    # 7. Проверка — заголовок страницы товаров
+    # 6. Проверка — заголовок страницы товаров
     title = driver.find_element(By.CLASS_NAME, "title")
     print(f"✅ Заголовок страницы: '{title.text}'")
 
-    # 8. По CSS — все товары
+    # 7. По CSS — все товары
     items = driver.find_elements(By.CLASS_NAME, "inventory_item")
     print(f"✅ Найдено товаров: {len(items)}")
 
-    # 9. По CSS — первый товар
+    # 8. По CSS — первый товар
     first_item = driver.find_element(By.CSS_SELECTOR, ".inventory_item:first-child")
     name = first_item.find_element(By.CLASS_NAME, "inventory_item_name")
     price = first_item.find_element(By.CLASS_NAME, "inventory_item_price")
     print(f"✅ Первый товар: '{name.text}' — {price.text}")
 
-    # 10. По XPath — кнопка Add to cart у первого товара
-    add_btn = driver.find_element(By.XPATH, "//div[@class='inventory_item:first-child']//button")
-    print(f"✅ По XPath: кнопка '{add_btn.text}'")
+    # 9. По CSS — кнопка Add to cart у первого товара (исправлено)
+    add_btn = first_item.find_element(By.CLASS_NAME, "btn_inventory")
+    print(f"✅ По CSS (через первый товар): кнопка '{add_btn.text}'")
 
+    # 10. Альтернативный вариант — через XPath (правильный синтаксис)
+    # Находим кнопку у первого элемента с классом inventory_item
+    add_btn_xpath = driver.find_element(By.XPATH, "(//div[@class='inventory_item'])[1]//button")
+    print(f"✅ По XPath (правильный): кнопка '{add_btn_xpath.text}'")
+
+    # Небольшая пауза, чтобы увидеть результат
     time.sleep(3)
     driver.quit()
 
