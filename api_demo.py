@@ -9,7 +9,7 @@ def demo_get_posts():
     if resp.status_code == 200:
         data = resp.json()
         print(f"✅ Статус 200, получено {len(data)} постов")
-        print(f"   Первый пост: {data[0]['title'][:50]}...")
+        print(f"   Первый пост: {data[0]['title']}...")
     else:
         print(f"❌ Ошибка: {resp.status_code}")
 
@@ -19,7 +19,7 @@ def demo_get_single_post(post_id):
     if resp.status_code == 200:
         data = resp.json()
         print(f"✅ Найден пост id={data['id']}, userId={data['userId']}")
-        print(f"   Заголовок: {data['title'][:50]}...")
+        print(f"   Заголовок: {data['title']}...")
     else:
         print(f"❌ Не найден: {resp.status_code}")
 
