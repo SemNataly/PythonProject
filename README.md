@@ -1,2 +1,2 @@
 Тесты запускаются в терминале с использованием команды: 
-math_test.py -v 
+pytest tests/math_test.py -v 
