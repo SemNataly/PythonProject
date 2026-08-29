@@ -60,6 +60,7 @@ class TestTriangleParametrized(unittest.TestCase):
                 calc = TriangleCalculator(a, b, c)
                 self.assertEqual(calc.get_area(), expected)
 
+
     def test_invalid_data(self):
         test_data = [
             (0.5, 4.0, 5.0, "Стороны должны быть от 1 до 100"),

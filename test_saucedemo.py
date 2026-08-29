@@ -31,7 +31,7 @@ def driver():
 @pytest.fixture
 def logged_in_driver(driver):
     """Фикстура: авторизованный пользователь"""
-    driver.find_element(By.ID, "user-name").send_keys("standard_user")
+    driver.find_element(By.ID, "user-name").send_keys("problem_user")
     driver.find_element(By.ID, "password").send_keys("secret_sauce")
     driver.find_element(By.ID, "login-button").click()
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located((By.CLASS_NAME, "inventory_list")))
