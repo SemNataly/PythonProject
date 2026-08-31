@@ -18,9 +18,15 @@ class LoginPageLocators:
     # Блок с тестовыми данными
     CREDENTIALS_BLOCK_CSS = "#login_credentials"
 
+    # Сообщение об ошибке
+    ERROR_MESSAGE_CSS = "[data-test='error']"
+
 
 #Локаторы для страницы со списком товаров, после успешной авторизации
 class InventoryPageLocators:
+
+    # Счётчик товаров в корзине
+    CART_BADGE_CSS = ".shopping_cart_badge"
 
     # Список всех товаров
     INVENTORY_ITEMS_CSS = ".inventory_item"
@@ -46,6 +52,8 @@ class InventoryPageLocators:
     # Бургер-меню
     BURGER_MENU_CSS = "#react-burger-menu-btn"
 
+    # Кнопка выхода (Logout)
+    LOGOUT_BUTTON_CSS = "#logout_sidebar_link"
 
 # Локаторы для страницы корзины с добавленным первым товаром
 class CartPageLocators:
@@ -96,4 +104,7 @@ class CheckoutCompleteLocators:
 
     # Кнопка Generate PDF order
     GENERATE_PDF_BUTTON_CSS = "#generate-pdf-order"
+
+    # Кнопка Finish (завершить заказ)
+    FINISH_BUTTON_CSS = "#finish"
 
